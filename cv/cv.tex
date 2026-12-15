@@ -1,0 +1,161 @@
+% Kyungrae Kang -- Curriculum Vitae
+% Build (from the repository root):
+%   xelatex -output-directory=cv cv/cv.tex   (run twice, for the page count)
+%   then copy cv/cv.pdf to assets/files/Kyungrae_Kang_CV.pdf
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[left=1.6cm,right=1.6cm,top=1.5cm,bottom=1.9cm,footskip=0.9cm]{geometry}
+\usepackage{fontspec}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Fonts: Source Sans 3 for text, Roboto for the name ----------
+\setmainfont{SourceSans3}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-RegularIt,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldIt,
+  Numbers        = Lining,
+]
+\newfontfamily\namefont{Roboto}[
+  Extension   = .otf,
+  UprightFont = *-Light,
+  BoldFont    = *-Bold,
+]
+\newfontfamily\headerfont{Roboto}[
+  Extension   = .otf,
+  UprightFont = *-Regular,
+]
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{soft}{HTML}{333333}
+\definecolor{nameLight}{HTML}{5D5D5D}
+\color{ink}
+
+\hypersetup{pdftitle={Kyungrae Kang - Curriculum Vitae}, pdfauthor={Kyungrae Kang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+% ---------- Footer: date, name, page number ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\footstyle}[1]{{\fontsize{8pt}{10pt}\selectfont\scshape\color{soft}#1}}
+\fancyfoot[L]{\footstyle{\cvdate}}
+\fancyfoot[C]{\footstyle{Kyungrae Kang\enspace·\enspace Curriculum Vitae}}
+\fancyfoot[R]{\footstyle{\thepage}}
+
+% ---------- Building blocks ----------
+% Section heading: bold title followed by a rule to the right margin
+\newcommand{\cvsection}[1]{%
+  \par\vspace{12pt}%
+  {\fontsize{15pt}{17pt}\selectfont\bfseries #1}%
+  \hspace{2pt}\leaders\hrule height 0.9pt\hfill\kern0pt
+  \par\vspace{5pt}}
+
+% Two-line entry: bold title + place, then role + dates
+\newcommand{\cventry}[4]{%
+  \par{\bfseries #1}\hfill{\small\itshape #2}%
+  \par #3\hfill{\small\itshape #4}\par}
+
+\newcommand{\entrygap}{\vspace{6pt}}
+
+\setlist[itemize]{leftmargin=1.1em, labelsep=0.45em, itemsep=0pt, topsep=1pt, parsep=0pt, partopsep=0pt, label=\textbullet}
+
+\newcommand{\me}[1]{\textbf{\underline{#1}}}
+\newcommand{\publink}[2]{\href{#1}{\textbf{[#2]}}}
+
+% Award line: name on the left, date on the right
+\newcommand{\award}[2]{\par #1\hfill{\small\itshape #2}\par}
+\newcommand{\awardorg}[1]{\par{\bfseries #1}\par}
+
+\newcommand{\cvdate}{December 2026}
+
+\begin{document}
+
+% ===================== Header =====================
+\begin{center}
+  {\fontsize{28pt}{32pt}\selectfont\namefont{\color{nameLight}Kyungrae} \textbf{Kang}}\\[5pt]
+  {\headerfont\fontsize{10pt}{12pt}\selectfont
+    \href{mailto:rudfo0203@postech.ac.kr}{\faEnvelope\enspace rudfo0203@postech.ac.kr}%
+    \quad|\quad
+    \href{https://kyungraekang.github.io}{\faHome\enspace kyungraekang.github.io}%
+    \quad|\quad
+    \href{https://scholar.google.com/citations?user=kknEHUcAAAAJ}{\faGraduationCap\enspace Kyungrae Kang}}
+\end{center}
+\vspace{-4pt}
+
+% ===================== Research Objective =====================
+\cvsection{Research Objective}
+
+My research focuses on world models, with the goal of enabling machines to understand and predict the
+physical world. In particular, I work on object-centric world models, which represent a scene as a set of
+objects and predict how each one moves and interacts with the others.\par
+
+% ===================== Education =====================
+\cvsection{Education}
+
+\cventry{POSTECH (Pohang University of Science and Technology)}{Pohang, S. Korea}
+        {B.S. in Computer Science and Engineering}{Mar. 2021 - Present}
+\begin{itemize}
+  \item GPA: 3.74 / 4.3, Major GPA: 3.9 / 4.3
+\end{itemize}
+
+% ===================== Experience =====================
+\cvsection{Experience}
+
+\cventry{Computer Vision Lab (CVLAB), KAIST AI}{\href{https://cvlab.kaist.ac.kr/}{[Lab homepage]}}
+        {Research Intern}{Jan. 2027 - Present}
+\begin{itemize}
+  \item Advisor: Prof. Seungryong Kim
+\end{itemize}
+\entrygap
+
+\cventry{Computer Vision Lab, POSTECH}{\href{https://cvlab.postech.ac.kr/}{[Lab homepage]}}
+        {Research Intern}{Jan. 2026 - Dec. 2026}
+\begin{itemize}
+  \item Advisor: Prof. Suha Kwak
+  \item Research Interest: object-centric world models.
+\end{itemize}
+\entrygap
+
+\cventry{Visual and Geometric Intelligence Lab, Seoul National University}{\href{https://jaesik.info/}{[Lab homepage]}}
+        {Research Intern}{Feb. 2024 - May 2024}
+\begin{itemize}
+  \item Advisor: Prof. Jaesik Park
+  \item Research Interest: generative models, 3D generation.
+\end{itemize}
+
+% ===================== Publications =====================
+\cvsection{Publications}
+
+{\bfseries MaskWM: Object-Centric World Modeling via Mask-Derived Geometry}\hfill
+\publink{https://arxiv.org/pdf/2612.07627}{PDF}\enspace\publink{https://kyungraekang.github.io/maskwm/}{Project Page}\par
+\me{Kyungrae Kang}, Hyunuk Shin, Dongwon Kim, Suha Kwak\par
+{\itshape arXiv preprint, 2026}\par
+
+% ===================== Awards =====================
+\cvsection{Awards \& Scholarships}
+
+\awardorg{POSTECH}
+\award{Global Leadership Program Fellowship, Dept. of CSE (\$8,300 in total)}{Apr. 2026 - Dec. 2026}
+\award{Residential College Advisor (\$2,800 in total)}{May 2026 - Dec. 2026}
+\entrygap
+
+\awardorg{Creative Problem Solving Festival}
+\award{Silver Award}{Aug. 2023}
+
+% ===================== Languages =====================
+% TODO (Languages): uncomment and set the English level.
+% \cvsection{Languages}
+%
+% Korean (native)\par
+% English (fluent)\par
+
+\end{document}
